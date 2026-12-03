@@ -25,7 +25,9 @@ char *sys_sbrk(int, int);
 int pause(int);
 int uptime(void);
 int sync(void);
+
 int getcount(int);
+uint64 va2pa(void*);
 
 // ulib.c
 int stat(const char *, struct stat *);

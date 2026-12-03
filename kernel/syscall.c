@@ -105,6 +105,7 @@ extern uint64 sys_close(void);
 extern uint64 sys_sync(void);
 
 extern uint64 sys_getcount(void);
+extern uint64 sys_va2pa(void);
 
 // An array mapping syscall numbers from syscall.h
 // to the function that handles the system call.
@@ -133,6 +134,7 @@ static uint64 (*syscalls[])(void) = {
   [SYS_close]   = sys_close,
   [SYS_sync]    = sys_sync,
   [SYS_getcount] = sys_getcount,
+  [SYS_va2pa] = sys_va2pa,
   // clang-format on
 };
  // tableau ou les valeurs de conteurs vont etre stocker

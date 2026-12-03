@@ -110,3 +110,18 @@ sys_uptime(void)
   release(&tickslock);
   return xticks;
 }
+
+
+uint64 sys_va2pa(void){
+  uint64 va;
+  struct proc *p = myproc();
+  argaddr(0,&va);
+  uint64 pa_page = walkaddr(p->pagetable, va);
+  if(pa_page == 0){
+    return 0;
+  }
+
+  uint64 offset = va & (PGSIZE -1);
+
+  return pa_page + offset;
+}

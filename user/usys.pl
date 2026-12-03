@@ -43,4 +43,6 @@ entry("sbrk");
 entry("pause");
 entry("uptime");
 entry("sync");
+
 entry("getcount");
+entry("va2pa");
